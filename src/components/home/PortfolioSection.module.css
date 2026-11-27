@@ -1,0 +1,10 @@
+.section {
+  padding-block: var(--section-y);
+  background: var(--c-ink-900);
+  border-top: 1px solid var(--line);
+}
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}

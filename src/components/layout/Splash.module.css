@@ -1,0 +1,175 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: var(--c-ink-950);
+  color: var(--c-light);
+  --fw: min(22vw, 40vh * 0.75);
+  --fh: calc(var(--fw) * 4 / 3);
+  animation: failsafe 0.6s ease 7s forwards;
+}
+@keyframes failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+:global(html:not(.splash-on)) .splash:not(.isDone) {
+  display: none;
+}
+.isDone {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.6s ease,
+    visibility 0s linear 0.6s;
+}
+
+.stack {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--fw);
+  height: var(--fh);
+  translate: -50% -50%;
+}
+.card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.55);
+  opacity: 0;
+  transform: translateY(40px) rotate(calc(var(--r) * 2)) scale(0.92);
+  transition:
+    opacity 0.35s ease,
+    transform 0.7s cubic-bezier(0.2, 0, 0, 1);
+}
+.isOn {
+  opacity: 1;
+  transform: rotate(var(--r)) scale(1);
+}
+
+.full {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  clip-path: inset(calc(50% - var(--fh) / 2) calc(50% - var(--fw) / 2) round 10px);
+  transition:
+    clip-path 1.05s var(--ease-in-out),
+    opacity 0.3s ease,
+    filter 1.05s ease;
+}
+.isOpen .full {
+  opacity: 1;
+}
+/* Darkens to the hero's brightness while opening — no jump at hand-over. */
+.isGrow .full {
+  clip-path: inset(0 0 round 0);
+  filter: brightness(0.62) contrast(1.06);
+}
+
+.mark {
+  --W: clamp(180px, 26vw, 380px);
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  width: var(--W);
+  aspect-ratio: 1000 / 357;
+  margin: 0;
+  translate: -50% -50%;
+  filter: drop-shadow(0 2px 30px rgb(0 0 0 / 0.45));
+}
+.mark span {
+  display: block;
+  width: calc(var(--W) * var(--w));
+  height: 100%;
+  background: var(--c-light);
+  -webkit-mask: var(--logo-url) no-repeat;
+  mask: var(--logo-url) no-repeat;
+  -webkit-mask-size: var(--W) 100%;
+  mask-size: var(--W) 100%;
+  -webkit-mask-position: calc(var(--W) * var(--l) * -1) 0;
+  mask-position: calc(var(--W) * var(--l) * -1) 0;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.25em) scale(1.04);
+  transition:
+    opacity 0.6s ease,
+    filter 0.6s ease,
+    transform 0.8s cubic-bezier(0.2, 0, 0, 1);
+  transition-delay: calc(0.15s + var(--i) * 0.07s);
+}
+.isIn .mark span {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+.isGrow .mark span {
+  opacity: 0;
+  filter: blur(8px);
+  transition-delay: 0s;
+  transition-duration: 0.5s;
+}
+
+.tag,
+.count {
+  position: absolute;
+  bottom: clamp(20px, 4vh, 40px);
+  z-index: 2;
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(236 232 225 / 0.6);
+  opacity: 0;
+  transition: opacity 0.6s ease 0.4s;
+}
+.tag {
+  left: var(--gutter);
+}
+.count {
+  right: var(--gutter);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  color: var(--c-light);
+}
+.count i {
+  font-style: normal;
+  color: var(--c-accent);
+  margin-left: 0.15em;
+}
+.isIn .tag,
+.isIn .count {
+  opacity: 1;
+}
+.isGrow .tag,
+.isGrow .count {
+  opacity: 0;
+  transition-delay: 0s;
+}
+
+@media (max-width: 767.98px) {
+  .splash {
+    --fw: min(56vw, 40vh * 0.75);
+  }
+  .mark {
+    --W: min(62vw, 260px);
+  }
+  .tag {
+    display: none;
+  }
+  .count {
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+  }
+}

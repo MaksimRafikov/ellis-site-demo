@@ -1,0 +1,84 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--gutter);
+  border: 0;
+  background: transparent;
+  color: var(--c-light);
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.dialog:not([open]) {
+  display: none;
+}
+.dialog::backdrop {
+  background: rgb(5 8 11 / 0);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 0.42s var(--ease),
+    backdrop-filter 0.42s var(--ease);
+}
+.dialog.isOpen::backdrop {
+  background: rgb(5 8 11 / 0.62);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.surface {
+  position: relative;
+  width: min(100%, 30rem);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: radial-gradient(80% 60% at 0% 0%, var(--glow), transparent 70%), var(--c-ink-850);
+  box-shadow: 0 40px 120px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.42s var(--ease),
+    transform 0.6s var(--ease-out-expo);
+}
+.isOpen .surface {
+  opacity: 1;
+  transform: none;
+}
+
+.media .surface {
+  width: min(100%, 26rem);
+  padding: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgb(9 13 17 / 0.5);
+  transition:
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+.close:hover {
+  border-color: var(--c-light);
+  transform: rotate(90deg);
+}
+.close svg {
+  width: 18px;
+  height: 18px;
+}

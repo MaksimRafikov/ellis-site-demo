@@ -1,0 +1,50 @@
+.drum {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+.cell {
+  display: inline-block;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+.strip {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+}
+.strip span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+.sep {
+  display: inline-block;
+  line-height: 1;
+}
+
+:global(.is-in) .strip {
+  transform: translateY(calc(var(--to) * -1em));
+  transition: transform var(--dur) cubic-bezier(0.2, 0.75, 0.1, 1) var(--delay);
+  animation: drum-blur var(--dur) ease-out var(--delay) both;
+}
+@keyframes drum-blur {
+  0% {
+    filter: blur(0);
+  }
+  15% {
+    filter: blur(2.5px);
+  }
+  70% {
+    filter: blur(1px);
+  }
+  100% {
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strip {
+    transform: translateY(calc(var(--to) * -1em));
+  }
+}
