@@ -1,8 +1,6 @@
 .ask {
   padding-block: var(--section-y);
-  background:
-    radial-gradient(45% 60% at 20% 50%, rgb(195 157 124 / 0.1), transparent 70%),
-    var(--c-ink-900);
+  background: var(--c-ink-900);
   border-top: 1px solid var(--line);
 }
 .grid {

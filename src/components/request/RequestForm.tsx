@@ -59,9 +59,9 @@ export function RequestForm({ defaultService, compact = false }: RequestFormProp
     setTouched(true);
     const e = validate(fields);
     setErrors(e);
-    if (Object.keys(e).length) {
-      const first = ev.currentTarget.querySelector<HTMLElement>("[aria-invalid='true']");
-      first?.focus();
+    const firstInvalid = (Object.keys(fields) as (keyof Fields)[]).find((k) => e[k]);
+    if (firstInvalid) {
+      ev.currentTarget.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
       return;
     }
     setSentName(fields.name.trim());
@@ -177,6 +177,7 @@ export function RequestForm({ defaultService, compact = false }: RequestFormProp
       <label className={styles.check}>
         <input
           type="checkbox"
+          name="consent"
           checked={fields.consent}
           onChange={(e) => set("consent", e.target.checked)}
           {...a11y("consent")}

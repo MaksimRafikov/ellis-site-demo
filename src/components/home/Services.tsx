@@ -21,7 +21,6 @@ export function Services({ index = "01" }: { index?: string }) {
       <div className="container">
         <SectionHead
           index={index}
-          eyebrow="Услуги"
           id="services-title"
           title="Наши услуги"
           aside={

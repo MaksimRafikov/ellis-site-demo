@@ -4,9 +4,7 @@
 }
 .catalog {
   padding-block: var(--section-y);
-  background:
-    radial-gradient(50% 80% at 90% 20%, rgb(195 157 124 / 0.1), transparent 70%),
-    var(--c-ink-850);
+  background: var(--c-ink-850);
   border-top: 1px solid var(--line);
 }
 .catalogInner {

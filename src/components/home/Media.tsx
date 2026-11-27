@@ -39,7 +39,7 @@ export function Media({ index = "05" }: { index?: string }) {
   return (
     <section className={styles.media} id="media" aria-labelledby="media-title">
       <div className="container">
-        <SectionHead index={index} eyebrow={media.eyebrow} id="media-title" title={media.title} lead={media.lead} />
+        <SectionHead index={index} id="media-title" title={media.title} lead={media.lead} />
 
         <div className={styles.profile} data-reveal="">
           <span className={styles.avatar} aria-hidden="true">

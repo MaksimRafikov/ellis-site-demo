@@ -103,9 +103,7 @@
   padding: clamp(1.5rem, 3vw, 2.5rem);
   border: 1px solid var(--line);
   border-radius: 14px;
-  background:
-    radial-gradient(60% 120% at 0% 100%, rgb(195 157 124 / 0.08), transparent 70%),
-    var(--c-ink-850);
+  background: var(--c-ink-850);
 }
 .ghost {
   position: absolute;

@@ -54,7 +54,7 @@ export default function AboutPage() {
 
       <section className={styles.gallery} aria-labelledby="about-gallery">
         <div className="container">
-          <SectionHead index="01" eyebrow="Интерьеры" id="about-gallery" title="Как выглядят наши объекты" />
+          <SectionHead index="01" id="about-gallery" title="Как выглядят наши объекты" />
         </div>
         <ul className={styles.strip}>
           {gallery.map((g, i) => (

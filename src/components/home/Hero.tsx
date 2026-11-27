@@ -67,24 +67,34 @@ export function Hero() {
         </div>
       </div>
       <div className={styles.dock}>
-        <dl className={styles.stats}>
-          {stats.map((s, i) => (
-            <div key={s.label} className={styles.stat} style={{ ["--i" as string]: i }}>
-              <dt>{s.label}</dt>
-              <dd>
-                <Drum value={s.value} index={i} />
-                {s.unit ? <span className={styles.unit}>{s.unit}</span> : null}
-                {s.placeholder ? (
-                  <sup className={styles.tmp} title="Временное значение — уточняется">
-                    *
-                  </sup>
-                ) : null}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        {/* Phones: the set is repeated once and the ribbon scrolls by half its width. */}
+        <div className={styles.ticker}>
+          <StatList />
+          <StatList duplicate />
+        </div>
         <p className={styles.note}>* временные значения — уточняются</p>
       </div>
     </section>
+  );
+}
+
+function StatList({ duplicate = false }: { duplicate?: boolean }) {
+  return (
+    <dl className={[styles.stats, duplicate ? styles.dup : ""].join(" ")} aria-hidden={duplicate || undefined}>
+      {stats.map((s, i) => (
+        <div key={s.label} className={styles.stat} style={{ ["--i" as string]: i }}>
+          <dt>{s.label}</dt>
+          <dd>
+            <Drum value={s.value} index={i} />
+            {s.unit ? <span className={styles.unit}>{s.unit}</span> : null}
+            {s.placeholder ? (
+              <sup className={styles.tmp} title="Временное значение — уточняется">
+                *
+              </sup>
+            ) : null}
+          </dd>
+        </div>
+      ))}
+    </dl>
   );
 }

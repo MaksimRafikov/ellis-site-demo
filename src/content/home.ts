@@ -271,7 +271,6 @@ export const steps = {
 export type Reel = { id: string; title: string; place: string; duration: string; poster: MediaId; video: string };
 
 export const media = {
-  eyebrow: "Медиа",
   title: "Объекты на видео",
   lead: "Обзоры готовых интерьеров и процесс работ. Раздел для будущих роликов и экспертного контента студии.",
   // Durations measured from the files (ffprobe).

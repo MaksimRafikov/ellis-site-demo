@@ -12,7 +12,6 @@ export function PortfolioSection({ index = "02" }: { index?: string }) {
       <div className="container">
         <SectionHead
           index={index}
-          eyebrow="Портфолио"
           id="portfolio-title"
           title="Избранные проекты"
           aside={

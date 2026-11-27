@@ -79,7 +79,9 @@ export function Steps({ index = "04" }: { index?: string }) {
       aria-labelledby="steps-title"
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onFocus={() => setHovered(true)}
+      onFocus={(e) => {
+        if (e.target.matches(":focus-visible")) setHovered(true);
+      }}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setHovered(false);
       }}

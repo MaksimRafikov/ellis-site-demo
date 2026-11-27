@@ -33,7 +33,8 @@ const REF = { pages: [], sections: ["#cinema", "#principles", "#work-we-do", "#r
 
 const site = isRef ? "ref" : "ours";
 const plan = isRef ? REF : OURS;
-const browser = await chromium.launch();
+// Bundled headless shell if installed, otherwise the system Chrome.
+const browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
 const issues = [];
 
 for (const [w, h] of VIEWPORTS) {
@@ -56,7 +57,7 @@ for (const [w, h] of VIEWPORTS) {
   page.on("console", (m) => m.type() === "error" && issues.push(`${w}x${h} console: ${m.text().slice(0, 160)}`));
   page.on("pageerror", (e) => issues.push(`${w}x${h} pageerror: ${e.message}`));
 
-  await page.goto(base + "/", { waitUntil: "networkidle" });
+  await page.goto(base + "/", { waitUntil: "load", timeout: 60000 });
   await page.waitForTimeout(2600);
   await page.screenshot({ path: path.join(dir, "00-hero.jpg"), type: "jpeg", quality: 70 });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -77,7 +78,7 @@ for (const [w, h] of VIEWPORTS) {
       await page.screenshot({ path: path.join(dir, `${String(i++).padStart(2, "0")}-${sel.replace(/\W/g, "")}.jpg`), type: "jpeg", quality: 70 });
     }
     for (const p of plan.pages) {
-      await page.goto(base + p, { waitUntil: "networkidle" });
+      await page.goto(base + p, { waitUntil: "load", timeout: 60000 });
       await page.waitForTimeout(1600);
       const name = p.replace(/\//g, "_").replace(/^_|_$/g, "");
       await page.screenshot({ path: path.join(dir, `p-${name}.jpg`), type: "jpeg", quality: 70 });

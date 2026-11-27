@@ -86,7 +86,7 @@ export default async function ServicePage({ params }: { params: Promise<Params> 
 
       <section className={styles.projects} aria-labelledby="svc-projects">
         <div className="container">
-          <SectionHead index="01" eyebrow="Портфолио" id="svc-projects" title="Проекты по направлению" />
+          <SectionHead index="01" id="svc-projects" title="Проекты по направлению" />
           <PortfolioGrid items={relatedProjects(service.slug)} layout="cards" />
         </div>
       </section>

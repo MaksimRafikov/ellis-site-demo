@@ -47,7 +47,7 @@ export const images = [
   { id: "ba-tv-before", frame: { video: "cases/renovation/sverdlova-100/before-after.mp4", t: 17.45 }, widths: [608] },
   { id: "ba-tv-after", frame: { video: "cases/renovation/sverdlova-100/before-after.mp4", t: 17.9 }, widths: [608] },
   { id: "ba-bath-before", frame: { video: "cases/renovation/sverdlova-100/before-after.mp4", t: 2.0 }, widths: [608] },
-  { id: "ba-bath-after", frame: { video: "cases/renovation/sverdlova-100/before-after.mp4", t: 2.6 }, widths: [608] },
+  { id: "ba-bath-after", frame: { video: "cases/renovation/sverdlova-100/before-after.mp4", t: 3.2 }, widths: [608] },
 
   // Media posters
   { id: "reel-venskiy", src: "cases/renovation/venskiy-les/review-poster.jpg", widths: [480] },

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
 import styles from "./Dialog.module.css";
 
@@ -19,25 +19,30 @@ const CLOSE_MS = 420;
 export function Dialog({ open, onClose, labelledBy, children, variant = "panel", className }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const returnFocus = useRef<Element | null>(null);
+  const [shown, setShown] = useState(false);
 
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
     let timer: number | undefined;
+    let raf = 0;
     if (open && !dialog.open) {
       returnFocus.current = document.activeElement;
       dialog.showModal();
       document.documentElement.classList.add("is-locked");
-      requestAnimationFrame(() => dialog.classList.add(styles.isOpen));
+      raf = requestAnimationFrame(() => setShown(true));
     } else if (!open && dialog.open) {
-      dialog.classList.remove(styles.isOpen);
+      raf = requestAnimationFrame(() => setShown(false));
       timer = window.setTimeout(() => {
         dialog.close();
         document.documentElement.classList.remove("is-locked");
         if (returnFocus.current instanceof HTMLElement) returnFocus.current.focus({ preventScroll: true });
       }, CLOSE_MS);
     }
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(raf);
+    };
   }, [open]);
 
   useEffect(() => () => document.documentElement.classList.remove("is-locked"), []);
@@ -45,7 +50,7 @@ export function Dialog({ open, onClose, labelledBy, children, variant = "panel",
   return (
     <dialog
       ref={ref}
-      className={[styles.dialog, styles[variant], className].filter(Boolean).join(" ")}
+      className={[styles.dialog, styles[variant], shown ? styles.isOpen : "", className].filter(Boolean).join(" ")}
       aria-labelledby={labelledBy}
       onCancel={(e) => {
         e.preventDefault();

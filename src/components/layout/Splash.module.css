@@ -71,7 +71,7 @@
 /* Darkens to the hero's brightness while opening — no jump at hand-over. */
 .isGrow .full {
   clip-path: inset(0 0 round 0);
-  filter: brightness(0.62) contrast(1.06);
+  filter: brightness(0.74) contrast(1.08) saturate(1.05);
 }
 
 .mark {

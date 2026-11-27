@@ -1,8 +1,6 @@
 .pr {
   position: relative;
-  background:
-    radial-gradient(50% 40% at 85% 30%, rgb(195 157 124 / 0.07), transparent 70%),
-    var(--c-ink-900);
+  background: var(--c-ink-900);
 }
 
 /* ───── desktop scene ───── */
