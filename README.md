@@ -89,7 +89,9 @@ node scripts/qa-screens.mjs http://localhost:3210          # наш сайт, 8 
 node scripts/qa-screens.mjs --ref --hero-only              # референс для сравнения
 ```
 
-Скриншоты появляются в `qa/` (в git не попадают).
+Скриншоты появляются в `qa/` (в git не попадают). Отобранные скриншоты и сравнения с референсом (слева BESTOREMONTO, справа ELLIS) лежат в `docs/screens/`.
+
+Референс отклоняет headless-Chrome с флагом `--ref` периодически (`ERR_CONNECTION_CLOSED`) — его удобнее снимать через обычный браузер.
 
 ## Публикация
 
