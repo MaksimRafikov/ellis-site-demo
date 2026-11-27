@@ -1,3 +1,5 @@
+// Global tokens/base first so component CSS modules always come after them.
+import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
 import type { CSSProperties, ReactNode } from "react";
@@ -6,7 +8,6 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { RequestProvider } from "@/components/request/RequestProvider";
 import { asset, basePath } from "@/lib/media";
-import "./globals.css";
 
 const onest = Onest({
   subsets: ["latin", "cyrillic"],

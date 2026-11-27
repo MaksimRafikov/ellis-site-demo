@@ -361,7 +361,7 @@
   .phone {
     display: inline;
   }
-  .phoneIco {
+  .actions .phoneIco {
     display: none;
   }
 }
